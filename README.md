@@ -23,6 +23,16 @@ I wanted a Stream Deck like the one from Elgato, but I also wanted to make somet
 - **Connection:** USB-C at the back, and Wi-Fi. No battery, no Bluetooth
 - It should also be useful without a PC, with nothing but power
 
+## The circuit boards
+
+<p align="center"><img src="preview/board.webp" width="900" alt="Upper side and underside of the black all-in-one board with lights, diodes and capacitors"></p>
+
+One board carries all keys, knobs and lights and sits right beside the screen. The second board has no parts at all: it's the black top plate with the silver lines.
+
+<p align="center"><img src="preview/top-plate.webp" width="700" alt="Black top plate with openings for keys, knobs and screen, the name KNTRL and a few silver lines"></p>
+
+Circuit, KiCad files and order files are in [`PCB`](PCB/README.md).
+
 ## The screen
 
 <p align="center"><img src="preview/ui.webp" width="800" alt="Tour of the screen: start page, light control, mode selection, configuration, dark theme, key overview and focus timer"></p>
@@ -48,7 +58,7 @@ KNTRL is still a design. Nothing has been built or tested on real hardware.
 |---|---|
 | Case | Print files are ready, first test print is next |
 | Stand and foot | Files for CNC are ready, ordered only after the test print fits |
-| Circuit boards | Drawn in KiCad, order files are ready, not tested |
+| Circuit boards | [Drawn in KiCad](PCB/README.md), order files are ready, not tested |
 | Keycaps | Own design for resin printing, fit not tested |
 | Screen | Clickable prototype with example data |
 | Firmware | Starts when the parts are here |
@@ -58,12 +68,13 @@ KNTRL is still a design. Nothing has been built or tested on real hardware.
 
 | Folder | What you find there |
 |---|---|
+| [`PCB`](PCB/README.md) | Both circuit boards: KiCad files, circuit, order files |
 | [`UI/figma`](UI/figma) | All screens as pictures, light and dark |
 | [`UI/preview`](UI/preview) | The widget styles |
 | [`UI/prototype`](UI/prototype) | The source files of the prototype |
-| [`preview`](preview) | The animations on this page |
+| [`preview`](preview) | The animations and pictures on this page |
 
-The files for the case and the circuit boards are coming soon.
+The files for the case are coming soon.
 
 ## Made with
 

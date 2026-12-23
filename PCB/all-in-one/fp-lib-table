@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "streamdeck") (type "KiCad") (uri "${KIPRJMOD}/../library/streamdeck.pretty") (options "") (descr "Project footprints"))
+)
