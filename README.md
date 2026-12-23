@@ -1,6 +1,6 @@
 <h1 align="center">KNTRL</h1>
 
-<p align="center">A stream deck, but a little bit different.<br>12 keys, 3 knobs, a touchscreen and a lot of light.</p>
+<p align="center">A stream deck, but a little bit different.<br>
 
 <p align="center"><img src="preview/hero.webp" width="900" alt="KNTRL on a dark table: the blue knob turns, the screen changes from the light start page to the dark one, and a wave runs over the glowing keys"></p>
 
