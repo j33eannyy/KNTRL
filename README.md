@@ -1,55 +1,80 @@
-# KNTRL
+<h1 align="center">KNTRL</h1>
 
-This is KNTRL, a stream deck, but a little bit different.
+<p align="center">A stream deck, but a little bit different.<br>12 keys, 3 knobs, a touchscreen and a lot of light.</p>
 
+<p align="center"><img src="preview/hero.webp" width="900" alt="KNTRL on a dark table: the blue knob turns, the screen changes from the light start page to the dark one, and a wave runs over the glowing keys"></p>
+
+<p align="center"><i>This is a render made from the real design files. I haven't built one yet.</i></p>
 
 ## The goal
 
 I wanted a Stream Deck like the one from Elgato, but I also wanted to make something personal. So I took inspiration from Work Louder and Teenage Engineering and started designing my own: the case, the circuit boards, the keycaps and the screen.
 
-## What it has
+## What's inside
 
-- 12 low-profile mechanical keys with hot-swap sockets
-- 3 knobs that turn and click
-- A 4.3 inch touchscreen (800 x 480)
-- A light spine between the keys and the screen, and a glowing frame
-- A real circuit board as the face plate, tracks included
-- A thin body, tilted 20 degrees toward you, on a heavy steel foot
-- A magnetic port on the right side for add-ons
-- USB-C only: no battery, no radio
+<p align="center"><img src="preview/explode.webp" width="900" alt="Exploded view: keycaps, black top plate, clear rim, touchscreen, circuit board, 3D-printed case, aluminium stand and foot plate float apart and come back together"></p>
 
-The screen is mostly there to look at: a spinning record with the album cover, a clock, a few values. Every program gets its own page. You swipe to change the page, and the 12 keys change with it.
+- **Keys:** 12 low-profile mechanical switches (Gateron KS-33) in hot-swap sockets, with my own resin keycaps
+- **Knobs:** 3, they turn and click
+- **Screen:** a 4.3 inch touchscreen, 800 x 480, on a ready-made board with an ESP32-P4
+- **Light:** a colour light under every key and a light spine beside the screen
+- **Top plate:** a real black circuit board
+- **Body:** tilted 20 degrees toward you, 3D-printed case, stand and foot milled from aluminium
+- **Connection:** USB-C at the back, and Wi-Fi. No battery, no Bluetooth
+- It should also be useful without a PC, with nothing but power
 
-There are two colourways: frost with cobalt blue, and deep green with brass.
+## The screen
+
+<p align="center"><img src="preview/ui.webp" width="800" alt="Tour of the screen: start page, light control, mode selection, configuration, dark theme, key overview and focus timer"></p>
+
+I drew the screens in Figma. The keys and knobs do something else in every mode: Home, CAD, Code or Video.
+
+| Screen | How to get there |
+|---|---|
+| **Startpage**: clock, music, PC load, lamp | It's always there |
+| **Light control** | Tap the small switch |
+| **Mode Selection** | Tap the mode name, or use the blue knob |
+| **Configuration**: gives keys and knobs their functions | Hold a mode name |
+| **Peeking**: shows what every key does | Press with three fingers |
+| **Focus**: a timer | Tap the clock |
+
+The tour is recorded from the clickable prototype. Songs, values and functions are examples.
 
 ## Where it stands
 
-KNTRL is still a WIP. Nothing has been printed, ordered or tested on real hardware.
+KNTRL is still a design. Nothing has been built or tested on real hardware.
 
 | Part | Status |
 |---|---|
-| Case | Shape is final, print files are ready, first test print is next |
-| Circuit boards | First draft drawn in KiCad, not ready to order |
+| Case | Print files are ready, first test print is next |
+| Stand and foot | Files for CNC are ready, ordered only after the test print fits |
+| Circuit boards | Drawn in KiCad, order files are ready, not tested |
 | Keycaps | Own design for resin printing, fit not tested |
 | Screen | Clickable prototype with example data |
-| Firmware | Not started |
-| PC software | Not started. The plan is a plugin for OpenDeck, or my own app if that doesn't work out |
+| Firmware | Starts when the parts are here |
+| PC software | Not started |
 
-I won't order any circuit boards until the parts, the printed case and the electronics have each passed their tests.
-
-## What's in this folder (coming soon)
+## What's in this folder
 
 | Folder | What you find there |
-|-|-|
+|---|---|
+| [`UI/figma`](UI/figma) | All screens as pictures, light and dark |
+| [`UI/preview`](UI/preview) | The widget styles |
+| [`UI/prototype`](UI/prototype) | The source files of the prototype |
+| [`preview`](preview) | The animations on this page |
 
+The files for the case and the circuit boards are coming soon.
 
 ## Made with
 
-SolidCraft for the case, KiCad 10 for the circuit boards.
-
+SolidCraft and Python for the case, KiCad for the circuit boards, Figma for the screen, Blender for the pictures, a Prusa CORE One and a resin printer for the parts.
 
 ## Disclaimer
 
 Claude has also helped with KiCad / circuit board design, since i have no clue designing it whatsoever :)
 
 This is a personal project and has no connection to Elgato, Work Louder or Teenage Engineering.
+
+## License
+
+[MIT](LICENSE)
