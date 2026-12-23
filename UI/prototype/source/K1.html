@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KNTRL, your design</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,700;1,200&amp;family=Inter:wght@400;700&amp;family=Pixelify+Sans&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes kpulse{0%,100%{background:#F4F6F8;box-shadow:0 0 6px 2px rgba(255,255,255,.35)}50%{background:#FFFFFF;box-shadow:0 0 26px 10px rgba(255,255,255,.9)}}
+</style>
+</helmet>
+<div style="position: relative; width: 1400px; height: 640px; font-family: 'IBM Plex Mono', monospace; user-select: none">
+
+<div style="position: absolute; left: 0; top: 0; width: 1400px; height: 580px; box-sizing: border-box; border: 8px solid #D6DDE3; border-radius: 30px; background: #0D0D0F">
+<sc-for list="{{knobs}}" as="k" hint-placeholder-count="3">
+<button onWheel="{{k.turn}}" onClick="{{k.push}}" aria-label="{{k.aria}}" style="position: absolute; left: {{k.x}}px; top: 52px; width: 96px; height: 96px; padding: 0; border: 0; border-radius: 50%; background: {{k.bg}}; box-shadow: 0 6px 0 {{k.side}}; cursor: ns-resize"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true" style="display: block"><path d="{{k.mark}}" stroke="{{k.ink}}" stroke-width="4" stroke-linecap="round"></path></svg></button>
+</sc-for>
+<sc-for list="{{keys}}" as="q" hint-placeholder-count="12">
+<button onClick="{{q.press}}" aria-label="{{q.aria}}" style="position: absolute; left: {{q.x}}px; top: {{q.y}}px; width: 104px; height: 104px; padding: 0; border: 0; border-radius: 14px; background: {{q.bg}}; box-shadow: 0 {{q.lift}}px 0 {{q.side}}; transform: translateY({{q.down}}px); transition: transform 80ms, box-shadow 80ms; cursor: pointer"></button>
+</sc-for>
+<div aria-label="Light spine" role="img" style="position: absolute; left: 528px; top: 42px; width: 12px; height: 480px; border-radius: 6px; background: #F4F6F8; box-shadow: 0 0 6px 2px rgba(255,255,255,.35); animation: {{spine}}"></div>
+
+<div onPointerDown="{{screenDown}}" style="position: absolute; left: 560px; top: 42px; width: 800px; height: 480px; overflow: hidden; background: {{t.bg}}; color: {{t.ink}}">
+
+<sc-if value="{{start}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{timeLeft}}" hint-placeholder-val="{{false}}">
+<button onClick="{{openFocus}}" style="position: absolute; left: 60px; top: 30px; width: 290px; height: 36px; padding: 0; border: 0; background: transparent; color: {{t.grey}}; font: 500 18px/36px 'IBM Plex Mono', monospace; text-align: center; cursor: pointer">{{timeLeft}}</button>
+</sc-if>
+<button onClick="{{openFocus}}" aria-label="Clock {{clock}}, opens Focus Mode" style="position: absolute; left: 60px; top: 72px; width: 290px; height: 72px; padding: 0 0 0 10px; border: 0; background: transparent; color: inherit; font: 700 66px/72px 'IBM Plex Mono', monospace; letter-spacing: -2px; text-align: left; white-space: pre; cursor: pointer">{{clock}}</button>
+<button onClick="{{openModes}}" aria-label="Mode {{modeName}}, opens Mode Selection" style="position: absolute; left: 100px; top: 140px; width: 212px; height: 38px; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer">
+<span style="position: absolute; left: 4px; top: 18px; width: 65px; height: 1px; background: {{t.line}}"></span>
+<span style="position: absolute; left: 0; right: 0; top: 0; font: 400 13px/38px Inter, sans-serif; text-align: center">{{modeName}}</span>
+<span style="position: absolute; left: 143px; top: 18px; width: 65px; height: 1px; background: {{t.line}}"></span>
+</button>
+
+<sc-if value="{{monitor}}" hint-placeholder-val="{{true}}">
+<div role="img" aria-label="{{monitorText}}">
+<sc-for list="{{gauges}}" as="g" hint-placeholder-count="3">
+<div style="position: absolute; left: {{g.x}}px; top: 190px; width: 100px; text-align: center">
+<svg width="{{g.d.size}}" height="{{g.d.size}}" viewBox="0 0 100 100" style="display: block; margin: 0 auto" aria-hidden="true"><path d="{{g.d.light}}" stroke="{{t.tickLight}}" stroke-width="4" stroke-linecap="round"></path><path d="{{g.d.dark}}" stroke="{{t.tickDark}}" stroke-width="4" stroke-linecap="round"></path><circle cx="50" cy="50" r="38" fill="{{t.knob}}"></circle><path d="{{g.d.needle}}" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path></svg>
+<div style="margin-top: 4px; font: 400 11px/14px 'Pixelify Sans', monospace; color: {{t.grey}}">{{g.label}}</div>
+<div style="font: 700 22px/28px 'IBM Plex Mono', monospace">{{g.value}}</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{discord}}" hint-placeholder-val="{{false}}">
+<div role="img" aria-label="{{callText}}">
+<div style="position: absolute; left: 60px; top: 186px; font: 400 11px/16px 'Pixelify Sans', monospace; color: {{t.grey}}">Discord · Lounge</div>
+<div style="position: absolute; left: 230px; width: 120px; top: 180px; font: 700 18px/24px 'IBM Plex Mono', monospace; text-align: right">{{callTime}}</div>
+<sc-for list="{{people}}" as="p" hint-placeholder-count="4">
+<div style="position: absolute; left: {{p.x}}px; top: 218px; width: 70px; text-align: center">
+<div style="width: 44px; height: 44px; margin: 0 auto; border-radius: 50%; background: {{t.knob}}; color: #FFFFFF; box-shadow: {{p.ring}}; font: 700 14px/44px 'IBM Plex Mono', monospace">{{p.initials}}</div>
+<div style="margin-top: 8px; font: 400 11px/14px 'Pixelify Sans', monospace; color: {{p.color}}">{{p.name}}</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<div style="position: absolute; left: 55px; top: 344px; width: 300px; height: 80px; border-radius: 25px; background: {{t.panel}}; box-shadow: inset 0 3px 7px rgba(0,0,0,.22)">
+<sc-for list="{{panelDials}}" as="d" hint-placeholder-count="2">
+<svg width="{{d.size}}" height="{{d.size}}" viewBox="0 0 100 100" style="position: absolute; left: {{d.x}}px; top: {{d.y}}px" aria-label="{{d.aria}}" role="img"><path d="{{d.light}}" stroke="{{t.tickLight}}" stroke-width="4" stroke-linecap="round"></path><path d="{{d.dark}}" stroke="{{t.tickDark}}" stroke-width="4" stroke-linecap="round"></path><circle cx="50" cy="50" r="38" fill="#000000"></circle><path d="{{d.needle}}" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path></svg>
+</sc-for>
+<button onClick="{{openLight}}" aria-label="{{lightText}}, opens the light control" style="position: absolute; left: 209px; top: 15px; width: 30px; height: 50px; padding: 0; border: 0; border-radius: 15px; overflow: hidden; background: {{t.switch}}; cursor: pointer"><span style="position: absolute; left: 0; right: 0; bottom: 0; height: {{lightFill}}%; background: {{lightColor}}"></span></button>
+</div>
+
+<div style="position: absolute; left: 440px; top: 30px; width: 330px; height: 418px; border-radius: 4px; background: {{t.tt}}; box-shadow: 0 2px 5px rgba(0,0,0,.22)"></div>
+<svg width="{{volume.size}}" height="{{volume.size}}" viewBox="0 0 100 100" style="position: absolute; left: {{volume.x}}px; top: {{volume.y}}px" role="img" aria-label="{{volume.aria}}"><path d="{{volume.light}}" stroke="{{t.tickLight}}" stroke-width="4" stroke-linecap="round"></path><path d="{{volume.dark}}" stroke="{{t.tickDark}}" stroke-width="4" stroke-linecap="round"></path><circle cx="50" cy="50" r="38" fill="#000000"></circle><path d="{{volume.needle}}" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path></svg>
+<div style="position: absolute; left: 564px; top: 50px; width: 158px; height: 17px; box-sizing: border-box; padding: 0 9px; border-radius: 4px; background: #000000; color: #FFFFFF; font: 400 10px/17px 'Pixelify Sans', monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{song.title}}</div>
+<svg width="800" height="480" viewBox="0 0 800 480" fill="none" style="position: absolute; left: 0; top: 0; pointer-events: none" role="img" aria-label="{{played}}">
+<circle cx="605.5" cy="223.5" r="138.5" fill="{{t.rec}}" stroke="{{t.recEdge}}" stroke-width="1"></circle>
+<path d="{{grooves}}" stroke="{{t.groove}}" stroke-width="0.8"></path>
+<circle cx="605.5" cy="223.5" r="40" fill="{{t.label}}"></circle>
+<circle cx="605.5" cy="223.5" r="33" stroke="{{t.labelRing}}" stroke-width="0.8"></circle>
+<circle cx="605.5" cy="223.5" r="5" fill="{{t.spindle}}"></circle>
+<path d="M555 134L721 83" stroke="#000000" stroke-width="11" stroke-linecap="round"></path>
+<path d="M558 133L718 84" stroke="#4C4C4C" stroke-width="3" stroke-linecap="round"></path>
+<path d="{{arm}}" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path>
+</svg>
+<sc-for list="{{music}}" as="m" hint-placeholder-count="3">
+<button onClick="{{m.press}}" aria-label="{{m.aria}}" style="position: absolute; left: {{m.x}}px; top: 375.5px; width: 90px; height: 45px; padding: 0; border: 0; border-radius: 22.5px; background: {{t.btn}}; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="{{m.icon}}" fill="#F5F2F0" stroke="#000000" stroke-width="0.8" stroke-linejoin="round"></path></svg></button>
+</sc-for>
+
+<sc-if value="{{peek}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closePeek}}" role="dialog" aria-label="What the keys and knobs do in {{modeName}}" style="position: absolute; inset: 0; z-index: 5">
+<div style="position: absolute; left: 55px; top: 120px; width: 300px; height: 305px; border-radius: 25px; background: {{t.peek}}; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 4px 14px rgba(0,0,0,.18)">
+<sc-for list="{{peekKnobs}}" as="d" hint-placeholder-count="3">
+<div style="position: absolute; left: {{d.x}}px; top: 4px; width: 96px; text-align: center">
+<svg width="{{d.size}}" height="{{d.size}}" viewBox="0 0 100 100" style="display: block; margin: 0 auto" aria-hidden="true"><path d="{{d.light}}" stroke="{{t.tickLight}}" stroke-width="4" stroke-linecap="round"></path><path d="{{d.dark}}" stroke="{{t.tickDark}}" stroke-width="4" stroke-linecap="round"></path><circle cx="50" cy="50" r="38" fill="{{t.knob}}"></circle><path d="{{d.needle}}" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path></svg>
+<div style="font: 400 9px/12px 'Pixelify Sans', monospace; white-space: nowrap">{{d.label}}</div>
+</div>
+</sc-for>
+<sc-for list="{{peekKeys}}" as="q" hint-placeholder-count="12">
+<div style="position: absolute; left: {{q.x}}px; top: {{q.y}}px; width: 60px; height: 58px; box-sizing: border-box; border: 1px solid {{t.tileEdge}}; border-radius: 8px; background: {{t.tile}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font: 400 9px/11px 'Pixelify Sans', monospace; text-align: center; overflow: hidden">{{q.label}}</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{lightBig}}" hint-placeholder-val="{{false}}">
+<div onClick="{{closeLight}}" role="dialog" aria-label="Light control" style="position: absolute; inset: 0; z-index: 6; background: {{t.dim}}; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px)">
+<div style="position: absolute; left: 0; right: 0; top: 14px; text-align: center; font: 700 20px/28px 'IBM Plex Mono', monospace">Lamp</div>
+<div style="position: absolute; left: 0; right: 0; top: 40px; text-align: center; font: 400 14px/20px 'Pixelify Sans', monospace; color: {{t.grey}}">{{lightState}}</div>
+<div role="slider" tabindex="0" aria-label="Brightness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{lightFill}}" onPointerDown="{{slide.down}}" onPointerMove="{{slide.move}}" onPointerUp="{{slide.up}}" onPointerCancel="{{slide.up}}" onClick="{{keep}}" onKeyDown="{{slide.key}}" style="position: absolute; left: 335px; top: 74px; width: 130px; height: 300px; border-radius: 38px; overflow: hidden; background: {{t.switch}}; touch-action: none; cursor: ns-resize"><span style="position: absolute; left: 0; right: 0; bottom: 0; height: {{lightFill}}%; background: {{lightColor}}"></span></div>
+<div style="position: absolute; left: 0; right: 0; top: 400px; display: flex; justify-content: center; gap: 14px">
+<sc-for list="{{colors}}" as="c" hint-placeholder-count="8">
+<button onClick="{{c.pick}}" aria-label="{{c.name}}" aria-pressed="{{c.on}}" style="width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: {{c.hex}}; box-shadow: {{c.ring}}; cursor: pointer"></button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{modes}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; left: 0; right: 0; top: 24px; font: 700 20px/28px 'IBM Plex Mono', monospace; text-align: center; white-space: pre">{{clock}}</div>
+<button onClick="{{closeModes}}" aria-label="Close, keep {{modeName}}" style="position: absolute; left: 398px; top: 245px; transform: translate(-50%, -50%); padding: 4px 20px; border: 0; background: transparent; color: inherit; font: 400 68px/80px Inter, sans-serif; cursor: pointer">Mode</button>
+<sc-for list="{{words}}" as="w" hint-placeholder-count="4">
+<button onPointerDown="{{w.down}}" onPointerUp="{{w.up}}" onPointerLeave="{{w.up}}" onClick="{{w.pick}}" aria-pressed="{{w.on}}" style="position: absolute; left: {{w.x}}px; top: {{w.y}}px; transform: translate(-50%, -50%); padding: 8px 18px; border: 0; background: transparent; color: {{w.color}}; font-family: {{w.font}}; font-size: {{w.size}}px; font-weight: {{w.weight}}; font-style: {{w.style}}; line-height: 1.2; white-space: nowrap; cursor: pointer">{{w.name}}</button>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{config}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; left: 0; right: 0; top: 24px; font: 700 20px/28px 'IBM Plex Mono', monospace; text-align: center; white-space: pre">{{clock}}</div>
+<h1 style="position: absolute; left: 50px; top: 48px; margin: 0; font: 400 45px/54px Inter, sans-serif">Configuration</h1>
+<button onClick="{{done}}" style="position: absolute; left: 660px; top: 50px; width: 100px; height: 50px; padding: 0; border: 0; background: transparent; color: inherit; font: 500 24px/50px 'IBM Plex Mono', monospace; text-align: right; cursor: pointer">Done</button>
+<sc-for list="{{cfgKnobs}}" as="d" hint-placeholder-count="3">
+<div style="position: absolute; left: {{d.x}}px; top: {{d.y}}px; width: {{d.size}}px; height: {{d.size}}px">
+<div style="position: absolute; left: 4px; top: 4px; right: 4px; bottom: 4px; border-radius: 50%; box-shadow: {{d.ring}}"></div>
+<svg width="{{d.size}}" height="{{d.size}}" viewBox="0 0 100 100" style="position: absolute; inset: 0" role="img" aria-label="{{d.aria}}"><path d="{{d.light}}" stroke="{{t.tickLight}}" stroke-width="4" stroke-linecap="round"></path><path d="{{d.dark}}" stroke="{{t.tickDark}}" stroke-width="4" stroke-linecap="round"></path><circle cx="50" cy="50" r="38" fill="{{t.knob}}" stroke="{{t.tileEdge}}" stroke-width="2"></circle><path d="{{d.needle}}" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path></svg>
+</div>
+</sc-for>
+<sc-for list="{{cfgKeys}}" as="q" hint-placeholder-count="12">
+<div role="img" aria-label="{{q.aria}}" style="position: absolute; left: {{q.x}}px; top: {{q.y}}px; width: 30px; height: 31px; box-sizing: border-box; border: {{q.border}}; border-radius: 7px; background: {{q.bg}}"></div>
+</sc-for>
+<div style="position: absolute; left: 323px; top: 118px; width: 1px; height: 253px; background: {{t.line}}"></div>
+<sc-if value="{{noChoice}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; left: 364px; top: 200px; font: 300 20px/30px 'IBM Plex Mono', monospace; color: {{t.grey}}; white-space: pre">Press a key
+or turn a knob</div>
+</sc-if>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<button onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="position: absolute; left: 340px; top: {{r.y}}px; width: 400px; height: 44px; padding: 0 0 0 24px; border: 0; background: transparent; color: {{r.color}}; font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: {{r.weight}}; line-height: 44px; text-align: left; cursor: pointer">{{r.label}}</button>
+</sc-for>
+<div style="position: absolute; left: 62px; top: 392px; width: 676px; height: 1px; background: {{t.line}}"></div>
+<div style="position: absolute; left: 0; right: 0; top: 404px; height: 64px; display: flex; justify-content: center; align-items: center; gap: 30px">
+<sc-for list="{{tabs}}" as="b" hint-placeholder-count="4">
+<button onClick="{{b.pick}}" aria-pressed="{{b.on}}" style="padding: 4px 8px; border: 0; background: transparent; color: {{b.color}}; font-family: {{b.font}}; font-size: {{b.size}}px; font-weight: {{b.weight}}; line-height: 52px; cursor: pointer">{{b.name}}</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{focus}}" hint-placeholder-val="{{false}}">
+<button onClick="{{closeFocus}}" aria-label="{{focusText}}, tap to go back" style="position: absolute; inset: 0; width: 800px; height: 480px; padding: 0; border: 0; background: transparent; color: {{focusInk}}; display: flex; align-items: baseline; justify-content: center; padding-top: 196px; box-sizing: border-box; font-family: 'IBM Plex Mono', monospace; font-weight: 700; cursor: pointer">
+<span style="font-size: 72px; line-height: 80px">{{fm}}</span><span style="font-size: 32px; margin: 0 38px 0 24px">min</span><span style="font-size: 72px; line-height: 80px">{{fs}}</span><span style="font-size: 32px; margin-left: 24px">sek</span>
+</button>
+</sc-if>
+</div>
+</div>
+
+<div style="position: absolute; left: 24px; top: 596px; display: flex; align-items: center; gap: 12px; font: 400 15px/20px Inter, sans-serif; color: #5B5E68">
+<sc-for list="{{helpers}}" as="h" hint-placeholder-count="3">
+<button onClick="{{h.press}}" aria-pressed="{{h.on}}" style="height: 36px; padding: 0 16px; border: 0; border-radius: 18px; background: {{h.bg}}; color: {{h.ink}}; font: 500 15px/36px Inter, sans-serif; cursor: pointer">{{h.label}}</button>
+</sc-for>
+<span style="margin-left: 12px">Mouse wheel on a knob turns it, a click pushes it. The blue knob is the right one.</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":null},"screen":{"editor":null},"peek":{"editor":null},"call":{"editor":null},"chosen":{"editor":null},"light":{"editor":null},"$preview":{"width":1400,"height":640}}'>
+const THEMES = {
+dark: { bg: '#1E1E1E', ink: '#F5F5F5', grey: '#A9ABB5', faint: '#8A8C96', line: '#5B5E68', tt: '#34363D', rec: '#212228', recEdge: '#5A5C66', groove: '#3A3C44', label: '#373A44', labelRing: '#575A66', spindle: '#C8CAD3', btn: '#1C1D22', panel: '#33363E', switch: '#15161A', peek: 'rgba(50,52,60,.9)', dim: 'rgba(20,20,22,.72)', tile: '#292B33', tileEdge: '#656976', knob: '#131418', tickDark: '#E2E3E8', tickLight: '#6B6E78' },
+light: { bg: '#F5F5F5', ink: '#000000', grey: '#8C8C8C', faint: '#A3A3A3', line: '#8C8C8C', tt: '#D3D1D1', rec: '#BAB8B8', recEdge: '#F2F2F2', groove: '#A9A7A7', label: '#D4D1CF', labelRing: '#BBB9B7', spindle: '#1F1F1F', btn: '#2B2B2B', panel: '#D9D9D9', switch: '#9B9B9B', peek: 'rgba(230,230,230,.88)', dim: 'rgba(245,245,245,.72)', tile: '#202024', tileEdge: '#56565D', knob: '#202024', tickDark: '#4A4A4A', tickLight: '#BDBDBD' }
+};
+// examples: what the three real knobs (left to right, the last is blue) and the twelve keys do in each mode
+const MAP = {
+Home: { knobs: ['Lamp', 'PC volume', 'Volume'], keys: ['Mute', 'Deafen', 'Screenshot', 'Lock', 'Desktop', 'Lamp', 'Night', 'Sleep', 'Browser', 'Mail', 'Files', 'Calc'] },
+CAD: { knobs: ['Zoom', 'Rotate', 'Volume'], keys: ['Fit', 'Top', 'Front', 'Right', 'Iso', 'Sketch', 'Extrude', 'Measure', 'Section', 'Undo', 'Redo', 'Save'] },
+Code: { knobs: ['Scroll', 'Tabs', 'Volume'], keys: ['Run', 'Debug', 'Stop', 'Terminal', 'Search', 'Format', 'Comment', 'Commit', 'Push', 'Undo', 'Redo', 'Save'] },
+Video: { knobs: ['Scrub', 'Zoom', 'Volume'], keys: ['Play', 'Cut', 'Ripple', 'Mark in', 'Mark out', 'Snap', 'Zoom fit', 'Export', 'Undo', 'Redo', 'Render', 'Save'] }
+};
+const FUNCS = ['None', ...new Set(Object.values(MAP).flatMap((m) => [...m.knobs, ...m.keys]))];
+// Mode Selection: where each word sits and how it looks when it is not chosen (from the Figma file)
+const WORDS = [
+{ name: 'CAD', x: 176, y: 108, font: "'IBM Plex Mono', monospace", weight: 300, style: 'normal', size: 38, faint: false },
+{ name: 'Home', x: 577, y: 147, font: "'IBM Plex Mono', monospace", weight: 300, style: 'normal', size: 38, faint: false },
+{ name: 'Video', x: 547, y: 404, font: "'IBM Plex Mono', monospace", weight: 400, style: 'normal', size: 39, faint: false },
+{ name: 'Code', x: 197, y: 333, font: "'IBM Plex Mono', monospace", weight: 200, style: 'italic', size: 38, faint: true }
+];
+const TABS = ['Video', 'CAD', 'Code', 'Home'];
+const SONGS = [{ title: 'Low Tide', sec: 214 }, { title: 'Paper Satellites', sec: 187 }, { title: 'North Window', sec: 246 }, { title: 'Slow Orbit', sec: 301 }];
+// light colours, the first is the one in the Figma file
+const COLORS = [['Warm white', '#FBFFC4'], ['Candle', '#FFD58A'], ['Daylight', '#F4F7FF'], ['Cool white', '#DDE8FF'], ['Orange', '#FFB070'], ['Pink', '#FF9EB5'], ['Purple', '#C3A6FF'], ['Blue', '#8FBEFF']];
+const PEOPLE = [['Mika', 'MI'], ['Noor', 'NO'], ['Tess', 'TE'], ['You', 'YO']];
+const HOLD = 550;
+const pad = (n) => String(n).padStart(2, '0');
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const at = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [(50 + r * Math.cos(a)).toFixed(1), (50 + r * Math.sin(a)).toFixed(1)]; };
+// a knob drawn as in the Figma file: seven ticks, dark up to the value, a needle; r is the radius of the black disc
+function dial(v, r, x, y) {
+const deg = -135 + 270 * v / 100, size = Math.round(r * 200 / 76);
+const tick = (a) => 'M' + at(a, 42).join(' ') + 'L' + at(a, 50).join(' ');
+const all = [-135, -90, -45, 0, 45, 90, 135];
+return { size, x: x - size / 2, y: y - size / 2, dark: all.filter((a) => a <= deg + 1).map(tick).join(''), light: all.filter((a) => a > deg + 1).map(tick).join(''), needle: 'M50 50L' + at(deg, 34).join(' ') };
+}
+const grooves = Array.from({ length: 10 }, (_, n) => { const r = 51 + n * 9; return `M${605.5 - r} 223.5a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`; }).join('');
+
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+const screen = props.screen || 'start', chosen = props.chosen == null || props.chosen === '' ? null : Number(props.chosen);
+this.state = {
+theme: props.theme === 'light' ? 'light' : 'dark', screen, peek: !!props.peek && props.peek !== '0', mode: 'Home', cursor: 1, cfgMode: 'Home',
+chosen: chosen == null ? null : chosen < 12 ? { kind: 'keys', n: chosen } : { kind: 'knobs', n: chosen - 12 }, lc: 0,
+map: JSON.parse(JSON.stringify(MAP)), knob: [40, 65, 55], light: { on: true, level: 50, color: 0 }, lightBig: !!props.light && props.light !== '0', pressed: null,
+song: 0, sec: 82, playing: true, focusMin: 25, left: screen === 'focus' ? 765 : 1500, run: screen === 'focus', alarm: false,
+call: !!props.call && props.call !== '0', callSec: 723, speak: 0, cpu: 24, gpu: 16, ram: 58, now: new Date(2026, 11, 19, 12, 45)
+};
+if (this.state.chosen) this.state.lc = FUNCS.indexOf(this.state.map.Home[this.state.chosen.kind][this.state.chosen.n]);
+this.last = 0;
+}
+componentDidMount() {
+this.setState({ now: new Date() });
+this.tick = setInterval(() => this.setState((s) => {
+const ended = s.playing && s.sec + 1 >= SONGS[s.song].sec, wob = (v, lo, hi) => clamp(v + Math.round(Math.random() * 6 - 3), lo, hi);
+const left = s.run ? s.left - 1 : s.left;
+return { now: new Date(), sec: ended ? 0 : s.playing ? s.sec + 1 : s.sec, song: ended ? (s.song + 1) % SONGS.length : s.song, left, run: s.run && left > 0, alarm: s.alarm || (s.run && left === 0),
+callSec: s.call ? s.callSec + 1 : s.callSec, speak: (s.callSec % 3 === 0 ? (s.speak + 1) % 3 : s.speak), cpu: wob(s.cpu, 3, 97), gpu: wob(s.gpu, 2, 97), ram: clamp(s.ram + Math.round(Math.random() * 2 - 1), 30, 90) };
+}), 1000);
+}
+// brightness from where the finger is on the large pill; at the bottom the light is off
+level(e) { const r = e.currentTarget.getBoundingClientRect(), v = Math.round(clamp((r.bottom - e.clientY) / r.height, 0, 1) * 100); this.setState((p) => ({ light: { ...p.light, level: v, on: v > 0 } })); }
+step(d) { this.setState((p) => { const v = clamp((p.light.on ? p.light.level : 0) + d, 0, 100); return { light: { ...p.light, level: v, on: v > 0 } }; }); }
+componentWillUnmount() { clearInterval(this.tick); clearTimeout(this.holding); clearTimeout(this.flashing); }
+// what the chosen control does now in the mode being configured
+current(s, c) { return s.map[s.cfgMode][c.kind][c.n]; }
+choose(c) { this.setState((s) => ({ chosen: c, lc: Math.max(0, FUNCS.indexOf(this.current(s, c))) })); }
+assign() { this.setState((s) => { const map = JSON.parse(JSON.stringify(s.map)); map[s.cfgMode][s.chosen.kind][s.chosen.n] = FUNCS[s.lc]; return { map, chosen: null }; }); }
+pick(n) { this.setState({ mode: WORDS[n].name, screen: 'start' }); }
+turn(n, dir) {
+const s = this.state;
+if (s.screen === 'start') return this.setState((p) => ({ knob: p.knob.map((v, k) => (k === n ? clamp(v + dir * 3, 0, 100) : v)) }));
+if (n < 2) return s.screen === 'config' && this.choose({ kind: 'knobs', n });
+if (s.screen === 'modes') return this.setState((p) => ({ cursor: (p.cursor + dir + WORDS.length) % WORDS.length }));
+if (s.screen === 'config' && s.chosen) return this.setState((p) => ({ lc: clamp(p.lc + dir, 0, FUNCS.length - 1) }));
+if (s.screen === 'focus' && !s.run) this.setState((p) => { const focusMin = clamp(p.focusMin + dir, 1, 99); return { focusMin, left: focusMin * 60 }; });
+}
+push(n) {
+const s = this.state;
+if (s.alarm) return this.setState({ alarm: false });
+if (s.screen === 'modes' && n === 2) return this.pick(s.cursor);
+if (s.screen === 'config') return n === 2 && s.chosen ? this.assign() : this.choose({ kind: 'knobs', n });
+if (s.screen === 'focus' && n === 2) this.setState((p) => ({ left: p.left || p.focusMin * 60, run: !p.run }));
+}
+key(n) {
+clearTimeout(this.flashing);
+this.setState({ pressed: n, alarm: false });
+this.flashing = setTimeout(() => this.setState({ pressed: null }), 140);
+if (this.state.screen === 'config') this.choose({ kind: 'keys', n });
+}
+renderVals() {
+const s = this.state, t = THEMES[s.theme], song = SONGS[s.song], f = s.sec / song.sec;
+const clock = pad(s.now.getHours()) + ' : ' + pad(s.now.getMinutes());
+const m = s.map[s.mode], cm = s.map[s.cfgMode], same = (c, kind, n) => !!c && c.kind === kind && c.n === n;
+const wheel = (n) => (e) => { const now = Date.now(); if (now - this.last < 60) return; this.last = now; this.turn(n, e.deltaY < 0 ? 1 : -1); };
+const ax = 558 + 160 * f, ay = 133 - 49 * f;
+const first = clamp(s.lc - 2, 0, FUNCS.length - 5);
+return {
+t, clock, modeName: s.mode, start: s.screen === 'start', modes: s.screen === 'modes', config: s.screen === 'config', focus: s.screen === 'focus', peek: s.screen === 'start' && s.peek,
+spine: s.alarm ? 'kpulse 0.9s ease-in-out infinite' : 'none',
+knobs: [0, 1, 2].map((n) => { const v = s.screen === 'start' ? s.knob[n] : 50; return { x: 52 + n * 150, bg: n === 2 ? '#2F55E4' : '#ECECE8', side: n === 2 ? '#1E3AA8' : '#A9A9A4', ink: n === 2 ? '#FFFFFF' : '#5B5E68', mark: 'M' + at(-135 + 270 * v / 100, 20).map((c) => c * 0.96).join(' ') + 'L' + at(-135 + 270 * v / 100, 40).map((c) => c * 0.96).join(' '), aria: (n === 2 ? 'Blue knob' : 'Knob ' + (n + 1)) + ': wheel turns, click pushes', turn: wheel(n), push: () => this.push(n) }; }),
+keys: Array.from({ length: 12 }, (_, n) => ({ x: 40 + (n % 4) * 120, y: 188 + Math.floor(n / 4) * 120, bg: n === 8 ? '#2F55E4' : '#ECECE8', side: n === 8 ? '#1E3AA8' : '#A9A9A4', lift: s.pressed === n ? 1 : 5, down: s.pressed === n ? 4 : 0, aria: 'Key ' + (n + 1), press: () => this.key(n) })),
+screenDown: () => { if (this.state.alarm) this.setState({ alarm: false }); },
+timeLeft: s.screen === 'start' && s.left > 0 && (s.run || s.left < s.focusMin * 60) ? Math.ceil(s.left / 60) + ' min left' : '',
+openFocus: () => this.setState({ screen: 'focus', peek: false }), openModes: () => this.setState((p) => ({ screen: 'modes', cursor: WORDS.findIndex((w) => w.name === p.mode) })),
+monitor: !s.call, monitorText: `CPU ${s.cpu} %, GPU ${s.gpu} %, RAM ${s.ram} %`,
+gauges: [['CPU', s.cpu], ['GPU', s.gpu], ['RAM', s.ram]].map(([label, v], n) => ({ x: 55 + n * 100, label, value: v + '%', d: dial(v, 20, 0, 0) })),
+discord: s.call, callTime: Math.floor(s.callSec / 60) + ':' + pad(s.callSec % 60), callText: 'Discord call in Lounge, ' + Math.floor(s.callSec / 60) + ' minutes, ' + PEOPLE[s.speak][0] + ' is talking',
+people: PEOPLE.map(([name, initials], n) => ({ x: 60 + n * 75, name: n === 3 ? 'You · muted' : name, initials, ring: n === s.speak ? `0 0 0 3px ${t.bg}, 0 0 0 5px ${t.ink}` : 'none', color: n === 3 ? t.grey : t.ink })),
+panelDials: [0, 1].map((n) => ({ ...dial(s.knob[n], 19, [72, 150][n], 40), aria: m.knobs[n] + ' ' + s.knob[n] + ' %' })),
+lightFill: s.light.on ? s.light.level : 0, lightColor: COLORS[s.light.color][1], lightText: 'Lamp ' + (s.light.on ? s.light.level + ' %' : 'off'), lightState: s.light.on ? s.light.level + ' %' : 'Off',
+lightBig: s.screen === 'start' && s.lightBig, openLight: () => this.setState({ lightBig: true }), closeLight: () => { this.sliding = false; this.setState({ lightBig: false }); }, keep: (e) => e.stopPropagation(),
+slide: { down: (e) => { this.sliding = true; if (e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId); this.level(e); }, move: (e) => { if (this.sliding) this.level(e); }, up: () => { this.sliding = false; }, key: (e) => { const d = { ArrowUp: 10, ArrowRight: 10, ArrowDown: -10, ArrowLeft: -10 }[e.key]; if (d) { e.preventDefault(); this.step(d); } } },
+colors: COLORS.map(([name, hex], n) => ({ name, hex, on: n === s.light.color, ring: n === s.light.color ? `0 0 0 3px ${t.bg}, 0 0 0 5px ${t.ink}` : 'none', pick: (e) => { e.stopPropagation(); this.setState((p) => ({ light: { ...p.light, color: n, on: true, level: p.light.level || 50 } })); } })),
+volume: { ...dial(s.knob[2], 21.5, 485, 67), aria: 'Volume ' + s.knob[2] + ' %' },
+song, grooves, arm: `M558 133L${ax.toFixed(1)} ${ay.toFixed(1)}`, played: song.title + ', ' + Math.round(f * 100) + ' % played',
+music: [['Previous', 'M5 5h2.5v14H5zM19.5 5L9 12l10.5 7z', () => this.setState((p) => (p.sec > 3 ? { sec: 0 } : { song: (p.song + SONGS.length - 1) % SONGS.length, sec: 0 }))],
+[s.playing ? 'Pause' : 'Play', s.playing ? 'M6.5 5h3.5v14H6.5zM14 5h3.5v14H14z' : 'M7 4.5l12 7.5-12 7.5z', () => this.setState((p) => ({ playing: !p.playing }))],
+['Next', 'M4.5 5L15 12 4.5 19zM16.5 5H19v14h-2.5z', () => this.setState((p) => ({ song: (p.song + 1) % SONGS.length, sec: 0 }))]].map(([aria, icon, press], n) => ({ x: [458.5, 560.5, 662][n], aria, icon, press })),
+closePeek: () => this.setState({ peek: false }),
+peekKnobs: [0, 1, 2].map((n) => ({ ...dial(50, 19, 0, 0), x: 4 + n * 98, label: m.knobs[n] })),
+peekKeys: m.keys.map((label, n) => ({ x: 18 + (n % 4) * 68, y: 87 + Math.floor(n / 4) * 68, label })),
+closeModes: () => this.setState({ screen: 'start' }),
+words: WORDS.map((w, n) => { const on = n === s.cursor; return { ...w, on, font: on ? 'Inter, sans-serif' : w.font, weight: on ? 700 : w.weight, style: on ? 'normal' : w.style, size: on ? 38 : w.size, color: on ? t.ink : w.faint ? t.faint : t.grey,
+down: () => { clearTimeout(this.holding); this.held = false; this.holding = setTimeout(() => { this.held = true; this.setState({ screen: 'config', cfgMode: w.name, chosen: null }); }, HOLD); },
+up: () => clearTimeout(this.holding),
+pick: () => { if (this.held) { this.held = false; return; } this.pick(n); } }; }),
+done: () => this.setState({ screen: 'start', chosen: null }),
+cfgKnobs: [0, 1, 2].map((n) => ({ ...dial(50, 17.5, [95, 163, 231][n], 170), ring: same(s.chosen, 'knobs', n) ? `0 0 0 4px ${t.bg}, 0 0 0 6px ${t.ink}` : 'none', aria: (n === 2 ? 'Blue knob' : 'Knob ' + (n + 1)) + ': ' + cm.knobs[n] })),
+cfgKeys: cm.keys.map((fn, n) => { const on = same(s.chosen, 'keys', n); return { x: 63 + (n % 4) * 56, y: [206, 255, 305][Math.floor(n / 4)], bg: on ? '#F5F5F5' : t.tile, border: on ? '2px solid ' + t.ink : '1px solid ' + t.tileEdge, aria: 'Key ' + (n + 1) + ': ' + fn }; }),
+noChoice: !s.chosen,
+rows: s.chosen ? FUNCS.slice(first, first + 5).map((label, k) => { const i = first + k, cur = label === this.current(s, s.chosen); return { label, y: 127 + k * 44, on: cur, color: i === s.lc ? t.ink : t.grey, weight: cur ? 700 : i === s.lc ? 400 : 300, pick: () => { this.setState({ lc: i }); this.assign(); } }; }) : [],
+tabs: TABS.map((name) => { const on = name === s.cfgMode; return { name, on, font: on ? 'Inter, sans-serif' : "'IBM Plex Mono', monospace", size: on ? 36 : 39, weight: on ? 700 : 400, color: on ? t.ink : t.grey, pick: () => this.setState({ cfgMode: name, chosen: null }) }; }),
+fm: Math.floor(s.left / 60), fs: pad(s.left % 60), focusInk: s.run ? t.ink : t.grey, focusText: Math.floor(s.left / 60) + ' minutes ' + (s.left % 60) + ' seconds' + (s.run ? '' : ', paused'),
+closeFocus: () => this.setState({ screen: 'start' }),
+helpers: [['Three-finger press', s.peek, () => this.setState((p) => (p.screen === 'start' ? { peek: true } : {}))], [s.theme === 'dark' ? 'Light theme' : 'Dark theme', false, () => this.setState((p) => ({ theme: p.theme === 'dark' ? 'light' : 'dark' }))], [s.call ? 'End Discord call' : 'Start Discord call', s.call, () => this.setState((p) => ({ call: !p.call }))]].map(([label, on, press]) => ({ label, on, press, bg: on ? '#2F55E4' : '#D6DDE3', ink: on ? '#FFFFFF' : '#0D0D0F' }))
+};
+}
+}
+</script>
+</body>
+</html>

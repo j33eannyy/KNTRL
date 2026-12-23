@@ -1,0 +1,112 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-14T13:44:59Z"
+ },
+ "title": "KNTRL screen design",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "K1.dc.html": {
+   "x": 0,
+   "y": 240,
+   "w": 1400,
+   "h": 640,
+   "title": "KNTRL  Your design, press Play",
+   "is_interactive": true
+  },
+  "K2.dc.html": {
+   "x": 1480,
+   "y": 240,
+   "w": 1400,
+   "h": 640,
+   "title": "KNTRL  Light",
+   "is_interactive": true
+  },
+  "K3.dc.html": {
+   "x": 2960,
+   "y": 240,
+   "w": 1400,
+   "h": 640,
+   "title": "KNTRL  Peeking",
+   "is_interactive": true
+  },
+  "K7.dc.html": {
+   "x": 4440,
+   "y": 240,
+   "w": 1400,
+   "h": 640,
+   "title": "KNTRL  Discord call",
+   "is_interactive": true
+  },
+  "K4.dc.html": {
+   "x": 0,
+   "y": 1000,
+   "w": 1400,
+   "h": 640,
+   "title": "KNTRL  Mode Selection",
+   "is_interactive": true
+  },
+  "K5.dc.html": {
+   "x": 1480,
+   "y": 1000,
+   "w": 1400,
+   "h": 640,
+   "title": "KNTRL  Configuration",
+   "is_interactive": true
+  },
+  "K6.dc.html": {
+   "x": 2960,
+   "y": 1000,
+   "w": 1400,
+   "h": 640,
+   "title": "KNTRL  Focus",
+   "is_interactive": true
+  },
+  "K8.dc.html": {
+   "x": 5920,
+   "y": 240,
+   "w": 1400,
+   "h": 640,
+   "title": "KNTRL  Light control",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "K1.dc.html",
+  "K2.dc.html",
+  "K3.dc.html",
+  "K7.dc.html",
+  "K4.dc.html",
+  "K5.dc.html",
+  "K6.dc.html",
+  "K8.dc.html"
+ ],
+ "notes": {
+  "kntrl": {
+   "x": 0,
+   "y": 0,
+   "text": "KNTRL, your Figma design",
+   "kind": "title1",
+   "maxW": 5840,
+   "w": 240
+  },
+  "kntrlHow": {
+   "x": 4440,
+   "y": 1000,
+   "w": 520,
+   "size": 24,
+   "fill": "blue",
+   "text": "Press Play on KNTRL.\n\nThe whole face of the device: the mouse wheel over a knob turns it, a click pushes it. The blue knob is the right one. Click a key to press it.\n\nTap the clock: Focus. Tap the mode name under the clock: Mode Selection. Hold a mode word there for half a second: Configuration.\n\nThe buttons below the device stand in for a three-finger press, switch light and dark, and start a Discord call.\n\nFunctions, songs, people and values are examples. The fonts are guessed from your pictures."
+  }
+ },
+ "designSystems": [],
+ "attachments": {},
+ "noteOrder": [
+  "kntrl",
+  "kntrlHow"
+ ]
+}
