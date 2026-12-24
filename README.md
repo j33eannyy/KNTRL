@@ -19,7 +19,7 @@ I wanted a Stream Deck like the one from Elgato, but I also wanted to make somet
 - **Screen:** a 4.3 inch touchscreen, 800 x 480, on a ready-made board with an ESP32-P4
 - **Light:** a colour light under every key and a light spine beside the screen
 - **Top plate:** a real black circuit board
-- **Body:** tilted 20 degrees toward you, 3D-printed case, stand and foot milled from aluminium
+- **Body:** tilted 20 degrees toward you, 3D-printed case, stand and foot printed or milled from aluminium
 - **Connection:** USB-C at the back, and Wi-Fi. No battery, no Bluetooth
 - It should also be useful without a PC, with nothing but power
 
@@ -56,8 +56,8 @@ KNTRL is still a design. Nothing has been built or tested on real hardware.
 
 | Part | Status |
 |---|---|
-| Case | Print files are ready, first test print is next |
-| Stand and foot | Files for CNC are ready, ordered only after the test print fits |
+| Case | [Print files](Case/README.md) are ready, first test print is next |
+| Stand and foot | Files for [printing and CNC](Case/README.md#3-stand-and-foot-plate) are ready, CNC only after the test print fits |
 | Circuit boards | [Drawn in KiCad](PCB/README.md), order files are ready, not tested |
 | Keycaps | Own design for resin printing, fit not tested |
 | Screen | Clickable prototype with example data |
@@ -68,13 +68,12 @@ KNTRL is still a design. Nothing has been built or tested on real hardware.
 
 | Folder | What you find there |
 |---|---|
+| [`Case`](Case/README.md) | Print files in order, optional CNC files, assembly |
 | [`PCB`](PCB/README.md) | Both circuit boards: KiCad files, circuit, order files |
 | [`UI/figma`](UI/figma) | All screens as pictures, light and dark |
 | [`UI/preview`](UI/preview) | The widget styles |
 | [`UI/prototype`](UI/prototype) | The source files of the prototype |
 | [`preview`](preview) | The animations and pictures on this page |
-
-The files for the case are coming soon.
 
 ## Made with
 
