@@ -29,8 +29,8 @@ Times and weights are estimates for one piece from PrusaSlicer: Prusa CORE One, 
 | File | Amount | Material | Time | Weight |
 |---|---|---|---|---|
 | `01-case-bottom.stl` | 1 | Opaque PETG or ASA | 1 h 17 min | 41 g |
-| `02-rim-translucent.stl` | 1 | Translucent PETG | 33 min | 15 g |
-| `03-light-spine-translucent.stl` | 1 | Translucent PETG | 3 min | 1 g |
+| `02-rim-translucent.stl` | 1 | Clear PETG, [own settings](#rim-and-light-spine) | 1 h 55 min | 19 g |
+| `03-light-spine-translucent.stl` | 1 | Clear PETG, [own settings](#rim-and-light-spine) | 4 min | 1 g |
 | `04-light-channel-white.stl` | 1 | White | 9 min | 1 g |
 | `05-knob-3x.stl` | 3 | 2 neutral, 1 in blue | 18 min | 3 g |
 | `06-stops.stl` | 1, contains four discs | Any | 1 min | under 1 g |
@@ -39,6 +39,23 @@ Times and weights are estimates for one piece from PrusaSlicer: Prusa CORE One, 
 
 - **Measure the USB-C board before you print the case bottom.** The opening is made for the [Adafruit 4090](https://www.adafruit.com/product/4090), but its size comes from the board file and not from a real one.
 - **Keycaps:** print one first and try it. Tilt it by 20 to 30 degrees and put all supports on the inside, but not into the cross.
+
+### Rim and light spine
+
+Print both from the same spool of clear or natural PETG, without any colour. Printed PETG looks frosted, not like glass, and that is the look I want. The rim has no lights of its own. Only the light spine and the keys glow.
+
+| Setting | Value | Why |
+|---|---|---|
+| Perimeters | 10 | Solid lines all the way through, so no infill pattern shows |
+| Infill | 100 % | No hollow spots |
+| Speed | 30 mm/s outside, 40 mm/s inside | Fewer bubbles, clearer look |
+| Seam | Rear | Hidden at the back |
+| Supports | Off | Not needed |
+
+- Dry the filament first. Moisture makes bubbles and haze.
+- Print the light spine first. It takes 4 minutes and shows if you like the look.
+- Planned filament: Prusament PETG Clear for these two, Prusament PETG Signal White for the case, the light channel and two knobs.
+- These settings slice without errors, but I haven't printed them yet.
 
 ## 3. Stand and foot plate
 
