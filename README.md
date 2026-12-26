@@ -68,7 +68,8 @@ KNTRL is still a design. Nothing has been built or tested on real hardware.
 
 | Folder | What you find there |
 |---|---|
-| [`Case`](Case/README.md) | Print files in order, optional CNC files, assembly |
+| [`PARTS.md`](PARTS.md) | What you need to buy |
+| [`Case`](Case/README.md) | Print files in order, optional CNC files, assembly, editable CAD files |
 | [`PCB`](PCB/README.md) | Both circuit boards: KiCad files, circuit, order files |
 | [`UI/figma`](UI/figma) | All screens as pictures, light and dark |
 | [`UI/preview`](UI/preview) | The widget styles |

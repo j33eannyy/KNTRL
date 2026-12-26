@@ -10,6 +10,7 @@ All files to print KNTRL, sorted in the order you need them. The stand and the f
 | [`2-parts`](2-parts) | The parts of the device |
 | [`3-stand/3d-print`](3-stand/3d-print) | Stand and foot plate for printing |
 | [`3-stand/cnc-optional`](3-stand/cnc-optional) | The same two parts for CNC milling, optional |
+| [`source`](source/README.md) | The editable CAD files, if you want to change something |
 
 Times and weights are estimates for one piece from PrusaSlicer: Prusa CORE One, HF 0.4 nozzle, `0.15mm SPEED`, PETG. "3x" or "12x" in a file name is how many you need. No supports, unless the table says so.
 
@@ -82,6 +83,8 @@ Settings for the CNC order:
 - **Metal stand:** put two layers of Kapton tape into the pocket for the plug. The pins of the plug end 0.3 mm above the metal and could cause a short circuit.
 
 ## Screws and small parts
+
+Everything else you need to buy is in the [parts list](../PARTS.md).
 
 | Part | Amount | Where |
 |---|---|---|
